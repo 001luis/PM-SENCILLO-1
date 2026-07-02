@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM·ESGARI — Plataforma Project Manager</title>
+  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.10/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            esgari: { 50:'#EFF3FB', 100:'#DBE5F4', 500:'#3066C9', 700:'#0B3D91', 800:'#0A347C', 900:'#072866' },
+            ink: { DEFAULT:'#111827', muted:'#6B7280', faint:'#9CA3AF' },
+            paper: '#FAFAFA',
+            line: '#E5E7EB',
+          },
+          fontFamily: {
+            sans: ['Inter','-apple-system','BlinkMacSystemFont','Segoe UI','Helvetica Neue','Arial','sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06)',
+            'pop':  '0 8px 24px -8px rgb(0 0 0 / 0.12), 0 2px 6px -2px rgb(0 0 0 / 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { background:#FAFAFA; color:#111827; }
+    .scrollbar-thin::-webkit-scrollbar { height:8px; width:8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background:#E5E7EB; border-radius:8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background:#D1D5DB; }
+    .scrollbar-thin::-webkit-scrollbar-track { background:transparent; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+    /* ─── Dark theme overrides — applied only inside .theme-dark wrappers ─── */
+    .theme-dark { background:#0F172A; color:#F1F5F9; }
+    .theme-dark .bg-white { background:#1E293B !important; }
+    .theme-dark .bg-paper { background:#0F172A !important; }
+    .theme-dark .bg-gray-50,
+    .theme-dark .bg-gray-50\/60,
+    .theme-dark .bg-gray-50\/40 { background:#0F172A !important; }
+    .theme-dark .bg-gray-100,
+    .theme-dark .bg-gray-100\/60 { background:#334155 !important; }
+    .theme-dark .border-line { border-color:#334155 !important; }
+    .theme-dark .divide-line > * + * { border-color:#334155 !important; }
+    .theme-dark .text-ink { color:#F1F5F9 !important; }
+    .theme-dark .text-ink-muted { color:#94A3B8 !important; }
+    .theme-dark .text-ink-faint { color:#64748B !important; }
+    .theme-dark .placeholder\:text-ink-faint::placeholder { color:#64748B !important; }
+    .theme-dark .shadow-card { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.4), 0 1px 3px 0 rgba(0,0,0,0.3) !important; }
+    .theme-dark .shadow-pop { box-shadow: 0 8px 24px -8px rgba(0,0,0,0.55), 0 2px 6px -2px rgba(0,0,0,0.35) !important; }
+    .theme-dark .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.35) !important; }
+    .theme-dark .hover\:bg-gray-50:hover,
+    .theme-dark .hover\:bg-gray-50\/60:hover { background:#334155 !important; }
+    .theme-dark .hover\:bg-gray-100:hover { background:#475569 !important; }
+    .theme-dark .hover\:border-gray-300:hover { border-color:#475569 !important; }
+    .theme-dark .border-b,
+    .theme-dark .border-t,
+    .theme-dark .border-r,
+    .theme-dark .border-l { border-color:#334155 !important; }
+    /* brighter accents on dark */
+    .theme-dark .text-emerald-600,
+    .theme-dark .text-emerald-500 { color:#34D399 !important; }
+    .theme-dark .text-red-600,
+    .theme-dark .text-red-700,
+    .theme-dark .text-red-500 { color:#F87171 !important; }
+    .theme-dark .text-amber-600,
+    .theme-dark .text-amber-500 { color:#FBBF24 !important; }
+    .theme-dark .text-blue-600 { color:#60A5FA !important; }
+    .theme-dark .text-esgari-700 { color:#60A5FA !important; }
+    /* status chip tints — softer on dark */
+    .theme-dark .bg-emerald-50 { background:rgba(16,185,129,0.18) !important; }
+    .theme-dark .bg-red-50 { background:rgba(239,68,68,0.18) !important; }
+    .theme-dark .bg-amber-50 { background:rgba(245,158,11,0.18) !important; }
+    .theme-dark .bg-blue-50 { background:rgba(59,130,246,0.18) !important; }
+    .theme-dark .bg-esgari-50 { background:rgba(59,130,246,0.18) !important; }
+    .theme-dark .bg-red-500\/10,
+    .theme-dark .bg-emerald-500\/10 { background:rgba(255,255,255,0.04) !important; }
+    /* primary button — keep brand blue but a touch brighter */
+    .theme-dark .bg-esgari-700 { background:#2563EB !important; }
+    .theme-dark .bg-esgari-700:hover,
+    .theme-dark .hover\:bg-esgari-800:hover { background:#1D4ED8 !important; }
+    /* progress track */
+    .theme-dark .bg-gray-200 { background:#334155 !important; }
+    .theme-dark .ring-white { --tw-ring-color:#1E293B !important; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+</head>
+<body class="font-sans antialiased">
+  <template id="__bundler_thumbnail" data-bg-color="#FAFAFA">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#FAFAFA"/>
+      <rect x="120" y="120" width="960" height="560" rx="40" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+      <rect x="120" y="120" width="220" height="560" rx="40" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+      <rect x="170" y="180" width="44" height="44" rx="8" fill="#0B3D91"/>
+      <text x="192" y="212" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" text-anchor="middle">E</text>
+      <rect x="230" y="190" width="88" height="10" rx="4" fill="#111827"/>
+      <rect x="230" y="208" width="56" height="8" rx="4" fill="#9CA3AF"/>
+      <rect x="170" y="280" width="148" height="10" rx="4" fill="#0B3D91"/>
+      <rect x="170" y="316" width="148" height="10" rx="4" fill="#E5E7EB"/>
+      <rect x="170" y="346" width="120" height="10" rx="4" fill="#E5E7EB"/>
+      <rect x="170" y="376" width="140" height="10" rx="4" fill="#E5E7EB"/>
+      <rect x="170" y="406" width="128" height="10" rx="4" fill="#E5E7EB"/>
+      <rect x="380" y="180" width="180" height="120" rx="16" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <rect x="400" y="200" width="80" height="10" rx="4" fill="#9CA3AF"/>
+      <rect x="400" y="230" width="120" height="22" rx="4" fill="#111827"/>
+      <polyline points="400,280 430,265 460,275 490,255 520,260 540,250" fill="none" stroke="#10B981" stroke-width="2.5"/>
+      <rect x="580" y="180" width="180" height="120" rx="16" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <rect x="600" y="200" width="80" height="10" rx="4" fill="#9CA3AF"/>
+      <rect x="600" y="230" width="120" height="22" rx="4" fill="#111827"/>
+      <polyline points="600,280 630,260 660,265 690,250 720,255 740,245" fill="none" stroke="#0B3D91" stroke-width="2.5"/>
+      <rect x="780" y="180" width="180" height="120" rx="16" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <rect x="800" y="200" width="80" height="10" rx="4" fill="#9CA3AF"/>
+      <rect x="800" y="230" width="120" height="22" rx="4" fill="#111827"/>
+      <polyline points="800,260 830,278 860,272 890,285 920,280 940,290" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+      <rect x="380" y="340" width="580" height="320" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <rect x="400" y="360" width="140" height="12" rx="4" fill="#111827"/>
+      <rect x="400" y="400" width="540" height="1" fill="#E5E7EB"/>
+      <rect x="400" y="420" width="540" height="36" rx="6" fill="#F9FAFB"/>
+      <rect x="400" y="466" width="540" height="36" rx="6" fill="#FFFFFF"/>
+      <rect x="400" y="512" width="540" height="36" rx="6" fill="#F9FAFB"/>
+      <rect x="400" y="558" width="540" height="36" rx="6" fill="#FFFFFF"/>
+      <rect x="400" y="604" width="540" height="36" rx="6" fill="#F9FAFB"/>
+    </svg>
+  </template>
+  <div id="root"></div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="app-fx.jsx"></script>
+  <script src="app-helpers.jsx"></script>
+  <script type="text/babel" src="app-store.jsx"></script>
+  <script type="text/babel" src="view-mi-dia.jsx"></script>
+  <script type="text/babel" src="cotizador-rutas.jsx"></script>
+  <script type="text/babel" src="view-cotizador.jsx"></script>
+  <script type="text/babel" src="view-routes.jsx"></script>
+  <script type="text/babel" src="view-dashboard.jsx"></script>
+  <script type="text/babel" src="view-pipeline.jsx"></script>
+  <script type="text/babel" src="view-rfq.jsx"></script>
+  <script type="text/babel" src="view-change-control.jsx"></script>
+  <script type="text/babel" src="view-detail-tabs.jsx"></script>
+  <script type="text/babel" src="view-detail.jsx"></script>
+  <script type="text/babel" src="view-alerts.jsx"></script>
+  <script type="text/babel" src="view-projects.jsx"></script>
+  <script type="text/babel" src="view-kpis.jsx"></script>
+  <script type="text/babel" src="view-reports.jsx"></script>
+  <script type="text/babel" src="view-clients.jsx"></script>
+  <script type="text/babel" src="view-config.jsx"></script>
+  <script type="text/babel" src="view-new-request.jsx"></script>
+  <script type="text/babel" src="view-manual.jsx"></script>
+  <script type="text/babel" src="login-gate.jsx"></script>
+  <script type="text/babel" src="shell.jsx"></script>
+</body>
+</html>
